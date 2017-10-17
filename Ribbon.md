@@ -44,17 +44,17 @@ Spring Cloud 对 Ribbon 的使用核心逻辑在 RibbonLoadBalancerClient，其�
   - 重写 chooseServer 方法，筛选服务实例
 
 #### 负载均衡策略实现
-IRule
-AbstractLoadBalancerRule：定义了 ILoadBalancer，作为负责依据
-RandomRule：随机策略，无锁退让
-RoundRobinRule：线性轮询，无锁退让，原子加
-RetryRule：重试机制策略，在其他策略基础上增加重试
-WeightedResponseTimeRule：扩展 RoundRobinRule，根据实例运行状况计算权重：定时任务触发计算，权重以区间表示
-ClientConfigEnabledRobinRule：其他高级策略的基础，实现委托给 RoundRobinRule
-BestAvailableRule：选取最空间策略，注入 LoadBalancerStats 获得统计信息
-PredicateBasedRule：抽象策略，基于模板模式实现先过滤实例列表，在轮询
-AvailabilityFilteringRule：过滤条件：非故障，实例并发请求数小于阀值；对线性轮询的改进：线性抽样直接尝试寻找可用且空闲的实例
-ZoneAvoidanceRule：使用组合过滤：先过滤区域，再过滤非故障、实例并发请求数小于阀值的实例；
+- IRule
+  - AbstractLoadBalancerRule：定义了 ILoadBalancer，作为负责依据
+  - RandomRule：随机策略，无锁退让
+  - RoundRobinRule：线性轮询，无锁退让，原子加
+  - RetryRule：重试机制策略，在其他策略基础上增加重试
+    - WeightedResponseTimeRule：扩展 RoundRobinRule，根据实例运行状况计算权重：定时任务触发计算，权重以区间表示
+  - ClientConfigEnabledRobinRule：其他高级策略的基础，实现委托给 RoundRobinRule
+    - BestAvailableRule：选取最空间策略，注入 LoadBalancerStats 获得统计信息
+    - PredicateBasedRule：抽象策略，基于模板模式实现先过滤实例列表，在轮询
+      - AvailabilityFilteringRule：过滤条件：非故障，实例并发请求数小于阀值；对线性轮询的改进：线性抽样直接尝试寻找可用且空闲的实例
+      - ZoneAvoidanceRule：使用组合过滤：先过滤区域，再过滤非故障、实例并发请求数小于阀值的实例；
 
 
 ### 配置
